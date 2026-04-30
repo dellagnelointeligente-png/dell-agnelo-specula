@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DELL AGNELO | Soluções para Empresas — Limpa Nome & Crédito</title>
+  <meta name="description" content="Soluções empresariais: Limpa Nome PJ, crédito, consórcios corporativos, seguros e mentoria. Formulário empresarial com diagnóstico rápido.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --azul:#0A1A3C; --dourado:#D4AF37; --branco:#FFFFFF; --champagne:#EFE2D3; --preto:#0B0B0B;
+      --azul-escuro:#071128; --azul-medio:#112448; --borda:#263552;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color:var(--branco);
+      background: radial-gradient(90% 90% at 75% 5%, var(--azul-medio) 0%, var(--azul) 45%, var(--azul-escuro) 100%);
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    a{color:#EADFBF}
+    .wrap{max-width:1200px;margin:0 auto;padding:22px}
+    .header{
+      background:
+        radial-gradient(70% 50% at 80% 0%, rgba(212,175,55,.18), transparent 60%),
+        linear-gradient(145deg, #0C1E43, #071328 70%);
+      border:1px solid var(--borda);
+      border-radius:22px; padding: clamp(32px,7vw,72px) 24px; text-align:center;
+      box-shadow:0 24px 70px rgba(0,0,0,.32); position:relative; overflow:hidden;
+      margin-bottom:18px;
+    }
+    .logo{font-family:'Playfair Display', serif;font-weight:700; font-size:clamp(2rem,3.8vw,3rem);}
+    .sub{letter-spacing:.25em;color:var(--champagne);}
+    .slogan{color:#C9D2EA;margin-top:6px}
+    .nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+    .nav a{display:inline-block;padding:8px 12px;border:1px solid var(--borda);border-radius:999px;background:rgba(255,255,255,.04);text-decoration:none;color:#EDE7D8}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--borda); border-radius:18px; padding:24px; backdrop-filter: blur(6px);
+      box-shadow:0 14px 36px rgba(0,0,0,.18); margin-top:18px;
+    }
+    .title{
+      font-family:'Playfair Display', serif; color:var(--champagne);
+      font-size:clamp(1.5rem,2.2vw,2.1rem); margin-bottom:10px; text-align:center; position:relative;
+    }
+    .title:after{content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:-8px; width:120px; height:3px; background:linear-gradient(90deg, transparent, var(--dourado), transparent); border-radius:2px;}
+    p{color:#EDE7D8; margin:10px 0}
+    .muted{color:#C9D2EA; font-size:.98rem}
+    .two{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .three{display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px}
+    ul.list{list-style:none}
+    ul.list li{margin:8px 0; padding-left:22px; position:relative}
+    ul.list li:before{content:"✓"; position:absolute; left:0; top:0; color:var(--dourado); font-weight:700}
+    h3{color:var(--champagne); margin:8px 0}
+    .cta{
+      display:inline-block; margin-top:10px; text-decoration:none; font-weight:700;
+      background: linear-gradient(180deg, var(--dourado), #BE9A2F); color:var(--preto);
+      border:1px solid #F7E6A5; border-radius:999px; padding:12px 22px; box-shadow:0 12px 28px rgba(212,175,55,.28);
+    }
+    .grid{display:grid; gap:18px}
+    .pill{display:inline-block;border:1px solid var(--borda);border-radius:999px;padding:6px 10px;margin:4px;background:rgba(255,255,255,.04)}
+    .buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .center{text-align:center}
+    footer{color:#9fb0d8; text-align:center; margin:28px 0 12px; font-size:.95rem}
+
+    /* Form (Cadastro Empresarial) */
+    form{display:grid; gap:14px}
+    .field{display:grid; gap:6px}
+    label{color:#EDE7D8;font-weight:600}
+    input,select,textarea{
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid #314164;
+      background:rgba(255,255,255,.06); color:#EDE7D8; outline:none;
+    }
+    input::placeholder, textarea::placeholder{color:#B9C4E2}
+    .row{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    .row3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .form-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{
+      cursor:pointer; border-radius:999px; padding:10px 16px; border:1px solid #3a496f;
+      background:rgba(255,255,255,.06); color:#EDE7D8; font-weight:700;
+    }
+    .btn.primary{background: linear-gradient(180deg, var(--dourado), #BE9A2F); color:var(--preto); border:1px solid #F7E6A5}
+    small{color:#AAB7DD}
+
+    @media (max-width:900px){
+      .two,.three,.row,.row3{grid-template-columns:1fr}
+      .wrap{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="logo">DELL AGNELO</div>
+      <div class="sub">INSIDER PROTOCOL</div>
+      <p class="slogan">Movimentos silenciosos. Resultados extraordinários.</p>
+      <nav class="nav">
+        <a href="#solucoes">Soluções B2B</a>
+        <a href="#limpa-nome">Limpa Nome PJ</a>
+        <a href="#conteudo">Conteúdo para Atrair</a>
+        <a href="#cadastro-b2b">Cadastro Empresarial</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <!-- Soluções B2B -->
+    <section class="card" id="solucoes">
+      <div class="title">Soluções para Empresas</div>
+      <div class="three">
+        <div class="card">
+          <h3>Limpa Nome Empresarial</h3>
+          <ul class="list">
+            <li>Auditoria de pendências (SPC/Serasa PJ, CADIN, Protestos, BacenJud).</li>
+            <li>Plano jurídico-financeiro com base no CDC/CC e práticas de mercado.</li>
+            <li>Negociação assistida com bancos, fornecedores e utilities.</li>
+            <li>Relatórios de status e cronograma de regularização.</li>
+          </ul>
+          <span class="pill">Sigilo & Compliance</span>
+          <span class="pill">Resultados mensuráveis</span>
+        </div>
+        <div class="card">
+          <h3>Crédito & Capital de Giro</h3>
+          <ul class="list">
+            <li>Análise de viabilidade, garantias e estrutura de dívida.</li>
+            <li>Linhas de crédito via bancos/cooperativas/fintechs.</li>
+            <li>Consórcio empresarial para aquisição de bens.</li>
+            <li>Plano 13 semanas (fluxo de caixa) e cenários.</li>
+          </ul>
+          <span class="pill">Taxa efetiva sob controle</span>
+          <span class="pill">Risco mapeado</span>
+        </div>
+        <div class="card">
+          <h3>Seguros & Continuidade</h3>
+          <ul class="list">
+            <li>Proteção patrimonial, vida em grupo e responsabilidade civil.</li>
+            <li>Seguro garantia, prestamista e riscos operacionais.</li>
+            <li>Integração com política de crédito e contratos.</li>
+            <li>Compliance LGPD e backups contratuais.</li>
+          </ul>
+          <span class="pill">Matriz de riscos</span>
+          <span class="pill">Governança</span>
+        </div>
+      </div>
+      <div class="two" style="margin-top:12px">
+        <div class="card">
+          <h3>Mentoria & Canais</h3>
+          <ul class="list">
+            <li>Mentoria para diretoria (finanças, crédito, negociação).</li>
+            <li>Treinamento comercial (venda consultiva, CRM, scripts).</li>
+            <li>Programa de representantes/afiliados B2B.</li>
+          </ul>
+          <span class="pill">Playbooks</span>
+          <span class="pill">Time pronto</span>
+        </div>
+        <div class="card">
+          <h3>Documentação & Defesa</h3>
+          <ul class="list">
+            <li>Revisão de contratos e garantias.</li>
+            <li>Regularização de CNDs e certidões.</li>
+            <li>Defesa documental e reputação digital.</li>
+          </ul>
+          <span class="pill">Checklists</span>
+          <span class="pill">Auditoria rápida</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Limpa Nome PJ Destaque -->
+    <section class="card" id="limpa-nome">
+      <div class="title">Limpa Nome Empresarial — Diferenciais</div>
+      <div class="two">
+        <div class="card">
+          <h3>Como atuamos</h3>
+          <ul class="list">
+            <li>Mapeamento completo das inscrições e riscos (visão 360º).</li>
+            <li>Estratégia por credor: priorização, proposta, garantias e timing.</li>
+            <li>Pacote jurídico com base no CDC (quando aplicável) e CC.</li>
+            <li>Gestão de prazos e SLAs com atualização semanal.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>O que a empresa recebe</h3>
+          <ul class="list">
+            <li>Relatório executivo (antes/depois) com indicadores.</li>
+            <li>Plano de caixa 13 semanas e metas de liquidez.</li>
+            <li>Checklist de documentos e CNDs para crédito.</li>
+            <li>Certificado de conclusão de etapa (para compliance interno).</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted center">Opcional: assinatura de NDA e termo de confidencialidade. Atendimento sigiloso e humanizado.</p>
+      <p class="center">
+        <a class="cta" href="#cadastro-b2b">Quero meu diagnóstico empresarial</a>
+      </p>
+    </section>
+
+    <!-- Conteúdo para Atrair (estratégia de marketing B2B) -->
+    <section class="card" id="conteudo">
+      <div class="title">Conteúdo para Atrair Empresas — Sugestões</div>
+      <div class="three">
+        <div class="card">
+          <h3>Materiais Ricos (Lead Magnets)</h3>
+          <ul class="list">
+            <li>E-book: Guia prático de <strong>regularização de CNDs</strong> em 7 passos.</li>
+            <li>Planilha: <strong>Fluxo de Caixa 13 Semanas</strong> (com instruções).</li>
+            <li>Checklist: <strong>Compliance cadastral</strong> para crédito PJ.</li>
+            <li>Modelo: <strong>Política de crédito a fornecedores</strong> (editável).</li>
+            <li>Calculadora: <strong>Custo efetivo da dívida</strong> (download).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Conteúdo de Blog/LinkedIn</h3>
+          <ul class="list">
+            <li>Como negociar com bancos em 3 blocos (juros, garantias, prazos).</li>
+            <li>O papel do <strong>consórcio empresarial</strong> na expansão sustentável.</li>
+            <li>Seguro garantia x fiança bancária: quando usar cada um?</li>
+            <li>LGPD aplicada ao financeiro: boas práticas reais.</li>
+            <li>Cases de recuperação de crédito (com dados anonimizados).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Páginas & Provas</h3>
+          <ul class="list">
+            <li>Página “<strong>Casos & Resultados</strong>” com antes/depois (percentuais).</li>
+            <li>Depoimentos B2B (vídeo curto; autorização escrita).</li>
+            <li>FAQ jurídico-financeiro com links de normas oficiais.</li>
+            <li>Landing por segmento (varejo, transporte, construção).</li>
+            <li>Assinatura digital + QR Code de verificação.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted center">Eu posso gerar esses materiais (e-book, planilha, checklists) com sua identidade visual.</p>
+    </section>
+
+    <!-- Formulário Empresarial -->
+    <section class="card" id="cadastro-b2b">
+      <div class="title">Formulário de Cadastro Empresarial</div>
+      <p class="muted center">Diagnóstico rápido e confidencial. Autosave, exportação e envio por e-mail.</p>
+
+      <form id="formEmpresa" autocomplete="on">
+        <!-- 1. Dados da Empresa -->
+        <h3>1) Dados da Empresa</h3>
+        <div class="row">
+          <div class="field">
+            <label for="razao">Razão social</label>
+            <input id="razao" name="razao" placeholder="Nome completo da empresa" required>
+          </div>
+          <div class="field">
+            <label for="nome_fantasia">Nome fantasia</label>
+            <input id="nome_fantasia" name="nome_fantasia" placeholder="Como é conhecida no mercado">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="cnpj">CNPJ</label>
+            <input id="cnpj" name="cnpj" placeholder="Somente números" required>
+          </div>
+          <div class="field">
+            <label for="insc_estadual">Inscrição Estadual/Municipal</label>
+            <input id="insc_estadual" name="insc_estadual" placeholder="Se houver">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="responsavel">Responsável</label>
+            <input id="responsavel" name="responsavel" placeholder="Nome do responsável" required>
+          </div>
+          <div class="field">
+            <label for="cargo">Cargo</label>
+            <input id="cargo" name="cargo" placeholder="Ex.: Diretor Financeiro, Sócio, CEO">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="contato@empresa.com.br" required>
+          </div>
+          <div class="field">
+            <label for="telefone">Telefone/WhatsApp</label>
+            <input id="telefone" name="telefone" placeholder="(DDD) 9xxxx-xxxx">
+          </div>
+        </div>
+        <div class="row3">
+          <div class="field">
+            <label for="cidade">Cidade/UF</label>
+            <input id="cidade" name="cidade" placeholder="Cidade/UF">
+          </div>
+          <div class="field">
+            <label for="colaboradores">Número de colaboradores</label>
+            <select id="colaboradores" name="colaboradores">
+              <option>1–9</option><option>10–49</option><option>50–99</option><option>100–499</option><option>500+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tempo">Tempo de empresa</label>
+            <select id="tempo" name="tempo">
+              <option>&lt; 1 ano</option><option>1–3 anos</option><option>3–5 anos</option><option>5–10 anos</option><option>10+ anos</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 2. Situação Financeira e Objetivo -->
+        <h3>2) Situação & Objetivo</h3>
+        <div class="row3">
+          <div class="field">
+            <label for="faturamento">Faixa de faturamento mensal</label>
+            <select id="faturamento" name="faturamento">
+              <option>Até R$ 50 mil</option><option>R$ 50–200 mil</option><option>R$ 200–800 mil</option><option>R$ 800 mil–3 mi</option><option>R$ 3–10 mi</option><option>R$ 10 mi+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Possui restrições ativas?</label>
+            <div style="display:flex;gap:16px;align-items:center">
+              <label><input type="radio" name="restricoes" value="Sim"> Sim</label>
+              <label><input type="radio" name="restricoes" value="Não" checked> Não</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="objetivo">Objetivo principal</label>
+            <select id="objetivo" name="objetivo">
+              <option>Limpar nome e regularizar CNDs</option>
+              <option>Capital de giro</option>
+              <option>Aquisição de bens (consórcio)</option>
+              <option>Renegociação com bancos/fornecedores</option>
+              <option>Seguros empresariais</option>
+              <option>Mentoria/treinamento</option>
+              <option>Outro</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field" id="objetivo_outro_box" style="display:none">
+            <label for="objetivo_outro">Descreva (se marcou 'Outro')</label>
+            <input id="objetivo_outro" name="objetivo_outro" placeholder="Qual é o objetivo?">
+          </div>
+          <div class="field">
+            <label>Prazo desejado</label>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+              <label><input type="radio" name="prazo" value="Urgente — até 30 dias" checked> Urgente — até 30 dias</label>
+              <label><input type="radio" name="prazo" value="Médio — até 6 meses"> Médio — até 6 meses</label>
+              <label><input type="radio" name="prazo" value="Longo — acima de 6 meses"> Longo — acima de 6 meses</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Documentos & Preferências -->
+        <h3>3) Documentos & Preferências</h3>
+        <div class="row3">
+          <label><input type="checkbox" name="docs" value="Contrato Social/Estatuto"> Contrato Social/Estatuto</label>
+          <label><input type="checkbox" name="docs" value="CNPJ e Inscrições"> CNPJ e Inscrições</label>
+          <label><input type="checkbox" name="docs" value="Balanço/DRE"> Balanço/DRE</label>
+          <label><input type="checkbox" name="docs" value="Extratos/Faturamento"> Extratos/Faturamento</label>
+          <label><input type="checkbox" name="docs" value="Certidões Negativas"> Certidões Negativas</label>
+          <label><input type="checkbox" name="docs" value="Apresentar depois"> Apresentar depois</label>
+        </div>
+        <div class="row3">
+          <label><input type="checkbox" name="preferencia" value="WhatsApp"> WhatsApp</label>
+          <label><input type="checkbox" name="preferencia" value="E-mail"> E-mail</label>
+          <label><input type="checkbox" name="preferencia" value="Ligação"> Ligação</label>
+          <label><input type="checkbox" name="preferencia" value="Reunião (presencial/online)"> Reunião (presencial/online)</label>
+        </div>
+
+        <!-- 4. Observações -->
+        <h3>4) Observações</h3>
+        <div class="field">
+          <textarea id="observacoes" name="observacoes" rows="4" placeholder="Descreva pendências, metas e urgências."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn primary" id="btnExportCSV">Exportar Cadastro (CSV)</button>
+          <button type="button" class="btn" id="btnExportJSON">Exportar JSON</button>
+          <button type="button" class="btn" id="btnEmail">Enviar por e-mail</button>
+          <button type="reset" class="btn">Limpar</button>
+        </div>
+        <small>Destinatário padrão do e-mail: <strong>da@dellagnelocon.onmicrosoft.com</strong>. Você poderá alterar ao abrir o e-mail.</small>
+      </form>
+    </section>
+
+    <!-- Contato -->
+    <section class="card center" id="contato">
+      <div class="title">Contato</div>
+      <p>E-mail: <a href="mailto:da@dellagnelocon.onmicrosoft.com">da@dellagnelocon.onmicrosoft.com</a></p>
+      <p>WhatsApp: <a href="https://wa.me/5515998125581">+55 (15) 99812-5581</a></p>
+      <div class="buttons">
+        <a class="cta" href="#cadastro-b2b">Iniciar Diagnóstico</a>
+      </div>
+      <p class="muted">Atendimento sigiloso. NDA disponível mediante solicitação.</p>
+    </section>
+
+    <footer>© 2025 DELL AGNELO | INSIDER PROTOCOL — Soluções empresariais em crédito, consórcios, seguros e governança.</footer>
+  </div>
+
+  <script>
+    // --- Helpers ---
+    const form = document.getElementById('formEmpresa');
+    const storageKey = 'dell-agnelo-b2b-v1';
+
+    function formToObject(f){
+      const data = {};
+      Array.from(f.elements).forEach(el => {
+        if(!el.name) return;
+        const name = el.name;
+        if(el.type === 'checkbox'){
+          if(!data[name]) data[name] = [];
+          if(el.checked) data[name].push(el.value);
+        }else if(el.type === 'radio'){
+          if(el.checked) data[name] = el.value;
+        }else if(el.tagName === 'SELECT' && el.multiple){
+          data[name] = Array.from(el.selectedOptions).map(o=>o.value);
+        }else{
+          data[name] = el.value;
+        }
+      });
+      return data;
+    }
+
+    function objectToCSV(obj){
+      const headers = Object.keys(obj);
+      const values = headers.map(h => Array.isArray(obj[h]) ? obj[h].join('; ') : obj[h]);
+      return headers.join(',') + '\n' + values.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',');
+    }
+
+    function download(filename, content, type='text/plain'){
+      const blob = new Blob([content], {type});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url), 500);
+    }
+
+    // Autosave
+    function save(){
+      const obj = formToObject(form);
+      localStorage.setItem(storageKey, JSON.stringify(obj));
+    }
+    function load(){
+      const raw = localStorage.getItem(storageKey);
+      if(!raw) return;
+      const obj = JSON.parse(raw);
+      Object.entries(obj).forEach(([k,v])=>{
+        const els = form.elements[k];
+        if(!els) return;
+        if(els instanceof RadioNodeList){
+          Array.from(form.querySelectorAll(`[name="${k}"]`)).forEach(el=>{
+            if(el.type==='checkbox'){
+              el.checked = Array.isArray(v) && v.includes(el.value);
+            }else if(el.type==='radio'){
+              el.checked = v === el.value;
+            }
+          });
+        }else if(els instanceof HTMLSelectElement && els.multiple && Array.isArray(v)){
+          Array.from(els.options).forEach(opt => opt.selected = v.includes(opt.value) || v.includes(opt.text));
+        }else if(els instanceof HTMLInputElement || els instanceof HTMLTextAreaElement || els instanceof HTMLSelectElement){
+          els.value = Array.isArray(v) ? v.join('; ') : v;
+        }
+      });
+      toggleOutro();
+    }
+    form.addEventListener('input', save);
+    form.addEventListener('change', save);
+
+    // Objetivo "Outro" toggle
+    const objetivoSel = document.getElementById('objetivo');
+    const objetivoOutroBox = document.getElementById('objetivo_outro_box');
+    function toggleOutro(){
+      objetivoOutroBox.style.display = (objetivoSel.value === 'Outro') ? '' : 'none';
+    }
+    objetivoSel.addEventListener('change', ()=>{ toggleOutro(); save(); });
+    toggleOutro();
+
+    // Export buttons
+    document.getElementById('btnExportCSV').addEventListener('click', ()=>{
+      const obj = formToObject(form);
+      download('cadastro_empresarial.csv', objectToCSV(obj), 'text/csv');
+    });
+    document.getElementById('btnExportJSON').addEventListener('click', ()=>{
+      const obj = formToObject(form);
+      download('cadastro_empresarial.json', JSON.stringify(obj, null, 2), 'application/json');
+    });
+
+    // Email button (mailto)
+    document.getElementById('btnEmail').addEventListener('click', ()=>{
+      const obj = formToObject(form);
+      const linhas = Object.entries(obj).map(([k,v])=> `${k}: ${Array.isArray(v)? v.join('; '): v}`);
+      const corpo = encodeURIComponent(linhas.join('\n'));
+      const mail = `mailto:da@dellagnelocon.onmicrosoft.com?subject=Cadastro%20Empresarial&body=${corpo}`;
+      window.location.href = mail;
+    });
+
+    // Load autosave on start
+    load();
+  </script>
+</body>
+</html>
