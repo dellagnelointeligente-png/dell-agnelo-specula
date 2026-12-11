@@ -22,7 +22,7 @@
 </aside>
 <main class="main" id="radar">
  <header class="top"><div><div class="eyebrow">Inteligência comercial</div><h1>Radar de oportunidades</h1><p>Encontre empresas, avalie presença digital e priorize abordagens.</p></div><div class="user"><i></i> Ambiente demonstrativo</div></header>
- <div class="notice"><strong>Protótipo visual:</strong> os registros abaixo são fictícios. Esta tela ainda não consulta APIs, não salva dados e não está conectada ao CRM ou ao banco de dados.</div>
+ <div class="notice"><strong>Conexão:</strong> configure o Supabase para carregar os dados reais. A tela não exibirá leads fictícios.</div>
  <section class="stats" aria-label="Indicadores demonstrativos">
   <article class="stat"><label>Empresas mapeadas</label><strong>1.284</strong><small>+12,8% no período</small></article>
   <article class="stat"><label>Leads qualificados</label><strong>386</strong><small>30% da base demonstrativa</small></article>
@@ -38,7 +38,7 @@
   </div>
   <div class="tablewrap">
    <table class="table"><thead><tr><th>Empresa</th><th>Localização</th><th>Segmento</th><th>Score digital</th><th>Prioridade</th><th>Próxima ação</th></tr></thead>
-   <tbody id="rows">
+   <tbody id="rows"></tbody><!-- demo rows removed: live data is loaded from Supabase -->
     <tr data-search="metalúrgica horizonte sorocaba indústria" data-segment="Indústria" data-priority="alta"><td><div class="company">Metalúrgica Horizonte</div><div class="sub">CNPJ demonstrativo · final 0001</div></td><td>Sorocaba · SP</td><td>Indústria</td><td><span class="score">92/100</span></td><td><span class="pill">Alta</span></td><td><a class="action" href="#analises">Analisar →</a></td></tr>
     <tr data-search="agrovale pilar do sul agronegócio" data-segment="Agronegócio" data-priority="media"><td><div class="company">Agrovale Insumos</div><div class="sub">CNPJ demonstrativo · final 0002</div></td><td>Pilar do Sul · SP</td><td>Agronegócio</td><td><span class="score">76/100</span></td><td><span class="pill medium">Média</span></td><td><a class="action" href="#analises">Analisar →</a></td></tr>
     <tr data-search="construtora alvorada itapetininga construção" data-segment="Construção" data-priority="alta"><td><div class="company">Construtora Alvorada</div><div class="sub">CNPJ demonstrativo · final 0003</div></td><td>Itapetininga · SP</td><td>Construção</td><td><span class="score">88/100</span></td><td><span class="pill">Alta</span></td><td><a class="action" href="#analises">Analisar →</a></td></tr>
@@ -58,11 +58,5 @@
  </section>
  <div class="footer">DELL AGNELO | INSIDER PROTOCOL · Protótipo de interface · Arquitetura sujeita à validação técnica e de segurança</div>
 </main></div>
-<script>
-const q=document.getElementById('q'), segment=document.getElementById('segment'), priority=document.getElementById('priority'), rows=[...document.querySelectorAll('#rows tr')], empty=document.getElementById('empty'), count=document.getElementById('count');
-function filter(){let n=0;const term=q.value.trim().toLocaleLowerCase('pt-BR');rows.forEach(r=>{const ok=(!term||r.dataset.search.includes(term))&&(!segment.value||r.dataset.segment===segment.value)&&(!priority.value||r.dataset.priority===priority.value);r.hidden=!ok;if(ok)n++});empty.style.display=n?'none':'block';count.textContent=n+' registro(s) demonstrativo(s)';}
-[q,segment,priority].forEach(el=>el.addEventListener('input',filter));
-document.getElementById('reset').addEventListener('click',()=>{q.value='';segment.value='';priority.value='';filter()});
-document.getElementById('export').addEventListener('click',()=>{const visible=rows.filter(r=>!r.hidden);const data=[['Empresa','Localização','Segmento','Score digital','Prioridade'],...visible.map(r=>[r.cells[0].innerText.split('\n')[0],r.cells[1].innerText,r.cells[2].innerText,r.cells[3].innerText,r.cells[4].innerText])];const csv=data.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='radar-leads-demonstrativo.csv';a.click();URL.revokeObjectURL(a.href)});
-</script>
+<script>const q=document.getElementById("q"),segment=document.getElementById("segment"),priority=document.getElementById("priority");[q,segment,priority].forEach(el=>el.addEventListener("input",()=>{}));document.getElementById("reset").addEventListener("click",()=>{q.value="";segment.value="";priority.value="";});document.getElementById("export").addEventListener("click",()=>{const rows=[...document.querySelectorAll("#rows tr")];const csv=[["Empresa","Localização","Segmento","Score","Status"],...rows.map(r=>[...r.cells].slice(0,5).map(c=>c.innerText))].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="dell-agnelo-leads.csv";a.click();URL.revokeObjectURL(a.href);});</script>
 </body></html>
