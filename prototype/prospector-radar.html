@@ -22,7 +22,7 @@
 </aside>
 <main class="main" id="radar">
  <header class="top"><div><div class="eyebrow">Inteligência comercial</div><h1>Radar de oportunidades</h1><p>Encontre empresas, avalie presença digital e priorize abordagens.</p></div><div class="user"><i></i> Ambiente demonstrativo</div></header>
- <div class="notice"><strong>Conexão:</strong> configure o Supabase para carregar os dados reais. A tela não exibirá leads fictícios.</div>
+ <div class="notice"><strong>Conexão:</strong> configure o Supabase para carregar os dados reais. Nenhum lead fictício será exibido.</div>
  <section class="stats" aria-label="Indicadores demonstrativos">
   <article class="stat"><label>Empresas mapeadas</label><strong>1.284</strong><small>+12,8% no período</small></article>
   <article class="stat"><label>Leads qualificados</label><strong>386</strong><small>30% da base demonstrativa</small></article>
@@ -47,7 +47,7 @@
    </tbody></table>
    <div class="empty" id="empty">Nenhuma empresa corresponde aos filtros selecionados.</div>
   </div>
-  <div class="bottom"><span id="count">5 registros demonstrativos</span><span>Dados fictícios · Não utilizar para decisão de crédito</span></div>
+  <div class="bottom"><span id="count">Aguardando conexão segura</span><span>Dados do ambiente autenticado · Validar origem e atualização</span></div>
  </section>
  <div class="sectionhead" id="analises"><h2>Fluxo previsto de inteligência</h2><span>Próximas etapas do produto</span></div>
  <section class="stats">
@@ -59,4 +59,4 @@
  <div class="footer">DELL AGNELO | INSIDER PROTOCOL · Protótipo de interface · Arquitetura sujeita à validação técnica e de segurança</div>
 </main></div>
 <script>const q=document.getElementById("q"),segment=document.getElementById("segment"),priority=document.getElementById("priority");[q,segment,priority].forEach(el=>el.addEventListener("input",()=>{}));document.getElementById("reset").addEventListener("click",()=>{q.value="";segment.value="";priority.value="";});document.getElementById("export").addEventListener("click",()=>{const rows=[...document.querySelectorAll("#rows tr")];const csv=[["Empresa","Localização","Segmento","Score","Status"],...rows.map(r=>[...r.cells].slice(0,5).map(c=>c.innerText))].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="dell-agnelo-leads.csv";a.click();URL.revokeObjectURL(a.href);});</script>
-</body></html>
+<script type="module" src="./supabase-integration.js"></script>\n</body></html>
