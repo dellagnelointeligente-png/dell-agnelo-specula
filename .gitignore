@@ -1,1 +1,5 @@
-# Local Supabase project configuration (contains project-specific public endpoint/key)\nprototype/supabase-config.js\n.env\n.env.*\n!.env.example\n
+# Local Supabase project configuration (contains project-specific public endpoint/key)
+prototype/supabase-config.js
+.env
+.env.*
+!.env.example
