@@ -60,7 +60,7 @@ if (config && !String(config.SUPABASE_URL).includes("SEU-PROJETO") && !String(co
     $("empty").textContent = "Nenhuma empresa cadastrada. A pesquisa automática será ativada após conectar um provedor de prospecção autorizado.";
     setNotice("Banco conectado. Registros carregados com autenticação e políticas de acesso por usuário.");
   }
-  async function promote(companyId, button) {
+  function applyFilters() {\n    const term = $("q").value.trim().toLocaleLowerCase("pt-BR");\n    let visible = 0;\n    [...tbody.rows].forEach(row => {\n      const match = (!term || row.dataset.search.includes(term)) && (!segment.value || row.dataset.segment === segment.value);\n      row.hidden = !match; if (match) visible++;\n    });\n    $("empty").style.display = visible ? "none" : "block";\n    $("count").textContent = visible + " empresa(s) visível(is) do Supabase";\n  }\n  $("q").addEventListener("input", applyFilters);\n  $("segment").addEventListener("change", applyFilters);\n  $("priority").addEventListener("change", applyFilters);\n  async function promote(companyId, button) {
     button.disabled = true;
     const { error } = await supabase.from("crm_leads").upsert({company_id:companyId,stage:"Novo",priority:"Média"},{onConflict:"owner_id,company_id"});
     if(error) setNotice("Falha ao promover empresa: "+error.message,true);
@@ -76,7 +76,7 @@ if (config && !String(config.SUPABASE_URL).includes("SEU-PROJETO") && !String(co
     if(error) setNotice("Não foi possível criar a conta: "+error.message,true);
     else setNotice("Cadastro enviado. Confirme o e-mail, se a confirmação estiver habilitada no Supabase.");
   });
-  $("authOut").addEventListener("click",()=>supabase.auth.signOut());
+  $("authOut").addEventListener("click",()=>supabase.auth.signOut());\n  $("reset").addEventListener("click",()=>{ $("q").value=""; $("segment").value=""; $("priority").value=""; applyFilters(); });
   supabase.auth.onAuthStateChange((_event,session)=>{setAuthState(session);if(session)loadCompanies();else clearDemo();});
   const {data:{session}}=await supabase.auth.getSession();
   setAuthState(session);
